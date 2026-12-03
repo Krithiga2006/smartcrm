@@ -30,3 +30,105 @@ Content-Type: application/json
 DELETE http://localhost:8080/api/leads/1
 ### Verify deleted lead
 GET http://localhost:8080/api/leads/1
+### Create a high-scoring lead
+POST http://localhost:8080/api/leads
+Content-Type: application/json
+
+{
+    "firstName": "Priya",
+    "lastName": "Sharma",
+    "email": "priya@techsolutions.com",
+    "phone": "9876543210",
+    "company": "Tech Solutions",
+    "source": "REFERRAL",
+    "jobTitle": "CEO",
+    "engagementLevel": "HIGH",
+    "lastActivityAt": "2026-12-03T10:00:00"
+}
+### Create a low-scoring lead
+POST http://localhost:8080/api/leads
+Content-Type: application/json
+
+{
+    "firstName": "Rahul",
+    "lastName": "Kumar",
+    "email": "rahul@gmail.com",
+    "phone": "",
+    "company": "",
+    "source": "WEBSITE",
+    "jobTitle": "Student",
+    "engagementLevel": "LOW"
+}
+### Create a medium-scoring lead
+POST http://localhost:8080/api/leads
+Content-Type: application/json
+
+{
+    "firstName": "Sneha",
+    "lastName": "Reddy",
+    "email": "sneha@business.com",
+    "phone": "9876501234",
+    "company": "Business Solutions",
+    "source": "WEBSITE",
+    "jobTitle": "Sales Manager",
+    "engagementLevel": "MEDIUM"
+}
+### Test HOT Lead Classification
+POST http://localhost:8080/api/leads
+Content-Type: application/json
+
+{
+    "firstName": "Arjun",
+    "lastName": "Kumar",
+    "email": "arjun@innovatech.com",
+    "phone": "9876543210",
+    "company": "Innovatech",
+    "source": "REFERRAL",
+    "jobTitle": "CEO",
+    "engagementLevel": "HIGH",
+    "lastActivityAt": "2026-12-03T10:00:00"
+}
+### Test WARM Lead Classification
+POST http://localhost:8080/api/leads
+Content-Type: application/json
+
+{
+    "firstName": "Divya",
+    "lastName": "Raman",
+    "email": "divya@nextgen.com",
+    "phone": "9876512345",
+    "company": "NextGen Solutions",
+    "source": "WEBSITE",
+    "jobTitle": "Sales Manager",
+    "engagementLevel": "MEDIUM"
+}
+### Test COLD Lead Classification
+POST http://localhost:8080/api/leads
+Content-Type: application/json
+
+{
+    "firstName": "Karthik",
+    "lastName": "Rajan",
+    "email": "karthik@gmail.com",
+    "phone": "",
+    "company": "",
+    "source": "WEBSITE",
+    "jobTitle": "Student",
+    "engagementLevel": "LOW"
+}
+### Test Automatic Lead Reclassification
+PUT http://localhost:8080/api/leads/7
+Content-Type: application/json
+
+{
+    "firstName": "Karthik",
+    "lastName": "Rajan",
+    "email": "karthik@futuretech.com",
+    "phone": "9876543217",
+    "company": "FutureTech Solutions",
+    "source": "REFERRAL",
+    "jobTitle": "Founder",
+    "engagementLevel": "HIGH",
+    "lastActivityAt": "2026-12-03T10:00:00",
+    "status": "NEW"
+}

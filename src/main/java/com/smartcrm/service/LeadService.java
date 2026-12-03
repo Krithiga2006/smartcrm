@@ -16,10 +16,14 @@ import com.smartcrm.repository.LeadRepository;
 public class LeadService {
 
     private final LeadRepository leadRepository;
+    private final LeadScoringService leadScoringService;
+public LeadService(
+        LeadRepository leadRepository,
+        LeadScoringService leadScoringService) {
 
-    public LeadService(LeadRepository leadRepository) {
-        this.leadRepository = leadRepository;
-    }
+    this.leadRepository = leadRepository;
+    this.leadScoringService = leadScoringService;
+}
 
     // Create a new lead
     public Lead createLead(Lead lead) {
@@ -30,11 +34,13 @@ public class LeadService {
             );
         }
 
-        lead.setStatus("NEW");
-        lead.setScore(0);
-        lead.setId(null);
+lead.setStatus("NEW");
+lead.setId(null);
 
-        return leadRepository.save(lead);
+// Calculate lead score automatically
+lead.setScore(leadScoringService.calculateScore(lead));
+
+return leadRepository.save(lead);
     }
 
     // Retrieve all leads
@@ -70,12 +76,21 @@ public class LeadService {
             }
         }
 
-        existingLead.setFirstName(updatedLead.getFirstName());
-        existingLead.setLastName(updatedLead.getLastName());
-        existingLead.setEmail(updatedLead.getEmail());
-        existingLead.setPhone(updatedLead.getPhone());
-        existingLead.setCompany(updatedLead.getCompany());
-        existingLead.setSource(updatedLead.getSource());
+existingLead.setFirstName(updatedLead.getFirstName());
+existingLead.setLastName(updatedLead.getLastName());
+existingLead.setEmail(updatedLead.getEmail());
+existingLead.setPhone(updatedLead.getPhone());
+existingLead.setCompany(updatedLead.getCompany());
+existingLead.setSource(updatedLead.getSource());
+
+existingLead.setJobTitle(updatedLead.getJobTitle());
+existingLead.setEngagementLevel(updatedLead.getEngagementLevel());
+existingLead.setLastActivityAt(updatedLead.getLastActivityAt());
+
+// Recalculate score after updating lead information
+existingLead.setScore(
+        leadScoringService.calculateScore(existingLead)
+);
 
         return leadRepository.save(existingLead);
     }

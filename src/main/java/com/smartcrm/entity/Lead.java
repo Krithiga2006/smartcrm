@@ -46,11 +46,23 @@ public class Lead {
     @Column(length = 50)
     private String source;
 
+    @Column(length = 100)
+    private String jobTitle;
+
+    @Column(length = 20)
+    private String engagementLevel = "LOW";
+
+    @Column
+    private LocalDateTime lastActivityAt;
+
     @Column(nullable = false, length = 30)
     private String status = "NEW";
 
     @Column(nullable = false)
     private Integer score = 0;
+
+    @Column(nullable = false, length = 10)
+    private String leadTemperature = "COLD";
 
     @Column(nullable = false, updatable = false)
     private LocalDateTime createdAt;
@@ -142,4 +154,34 @@ public class Lead {
     public void setCreatedAt(LocalDateTime createdAt) {
         this.createdAt = createdAt;
     }
+    public String getJobTitle() {
+    return jobTitle;
+}
+
+public void setJobTitle(String jobTitle) {
+    this.jobTitle = jobTitle;
+}
+
+public String getEngagementLevel() {
+    return engagementLevel;
+}
+
+public void setEngagementLevel(String engagementLevel) {
+    this.engagementLevel = engagementLevel;
+}
+
+public LocalDateTime getLastActivityAt() {
+    return lastActivityAt;
+}
+
+public void setLastActivityAt(LocalDateTime lastActivityAt) {
+    this.lastActivityAt = lastActivityAt;
+}
+public String getLeadTemperature() {
+    return leadTemperature;
+}
+
+public void setLeadTemperature(String leadTemperature) {
+    this.leadTemperature = leadTemperature;
+}
 }

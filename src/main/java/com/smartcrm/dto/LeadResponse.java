@@ -14,7 +14,11 @@ public class LeadResponse {
     private String source;
     private String status;
     private Integer score;
+    private String leadTemperature;
     private LocalDateTime createdAt;
+    private String jobTitle;
+private String engagementLevel;
+private java.time.LocalDateTime lastActivityAt;
 
     public LeadResponse() {
     }
@@ -100,4 +104,34 @@ public class LeadResponse {
     public void setCreatedAt(LocalDateTime createdAt) {
         this.createdAt = createdAt;
     }
+    public String getJobTitle() {
+    return jobTitle;
+}
+
+public void setJobTitle(String jobTitle) {
+    this.jobTitle = jobTitle;
+}
+
+public String getEngagementLevel() {
+    return engagementLevel;
+}
+
+public void setEngagementLevel(String engagementLevel) {
+    this.engagementLevel = engagementLevel;
+}
+
+public java.time.LocalDateTime getLastActivityAt() {
+    return lastActivityAt;
+}
+
+public void setLastActivityAt(java.time.LocalDateTime lastActivityAt) {
+    this.lastActivityAt = lastActivityAt;
+}
+public String getLeadTemperature() {
+    return leadTemperature;
+}
+
+public void setLeadTemperature(String leadTemperature) {
+    this.leadTemperature = leadTemperature;
+}
 }

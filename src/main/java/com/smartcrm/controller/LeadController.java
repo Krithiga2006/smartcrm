@@ -100,6 +100,9 @@ public class LeadController {
         lead.setPhone(request.getPhone());
         lead.setCompany(request.getCompany());
         lead.setSource(request.getSource());
+        lead.setJobTitle(request.getJobTitle());
+        lead.setEngagementLevel(request.getEngagementLevel());
+        lead.setLastActivityAt(request.getLastActivityAt());
 
         return lead;
     }
@@ -118,8 +121,11 @@ public class LeadController {
         response.setSource(lead.getSource());
         response.setStatus(lead.getStatus());
         response.setScore(lead.getScore());
+        response.setLeadTemperature(lead.getLeadTemperature());
         response.setCreatedAt(lead.getCreatedAt());
-
+        response.setJobTitle(lead.getJobTitle());
+        response.setEngagementLevel(lead.getEngagementLevel());
+        response.setLastActivityAt(lead.getLastActivityAt());
         return response;
     }
 }

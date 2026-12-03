@@ -29,6 +29,12 @@ public class LeadRequest {
     @Size(max = 50, message = "Source cannot exceed 50 characters")
     private String source;
 
+    @Size(max = 100, message = "Job title cannot exceed 100 characters")
+private String jobTitle;
+
+private String engagementLevel;
+
+private java.time.LocalDateTime lastActivityAt;
     // Getters and setters
 
     public String getFirstName() {
@@ -78,4 +84,28 @@ public class LeadRequest {
     public void setSource(String source) {
         this.source = source;
     }
+
+    public String getJobTitle() {
+    return jobTitle;
+}
+
+public void setJobTitle(String jobTitle) {
+    this.jobTitle = jobTitle;
+}
+
+public String getEngagementLevel() {
+    return engagementLevel;
+}
+
+public void setEngagementLevel(String engagementLevel) {
+    this.engagementLevel = engagementLevel;
+}
+
+public java.time.LocalDateTime getLastActivityAt() {
+    return lastActivityAt;
+}
+
+public void setLastActivityAt(java.time.LocalDateTime lastActivityAt) {
+    this.lastActivityAt = lastActivityAt;
+}
 }
