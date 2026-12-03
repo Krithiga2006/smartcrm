@@ -1,0 +1,32 @@
+### Create a new lead
+POST http://localhost:8080/api/leads
+### Retrieve all leads
+GET http://localhost:8080/api/leads
+### Retrieve a lead by ID
+GET http://localhost:8080/api/leads/1
+Content-Type: application/json
+
+{
+    "firstName": "Arun",
+    "lastName": "Kumar",
+    "email": "arun.kumar@example.com",
+    "phone": "9876543210",
+    "company": "Tech Solutions",
+    "source": "WEBSITE"
+}
+### Update an existing lead
+PUT http://localhost:8080/api/leads/1
+Content-Type: application/json
+
+{
+    "firstName": "Arun",
+    "lastName": "Kumar",
+    "email": "arun.kumar@example.com",
+    "phone": "9876543210",
+    "company": "Zoho Corporation",
+    "source": "WEBSITE"
+}
+### Delete a lead
+DELETE http://localhost:8080/api/leads/1
+### Verify deleted lead
+GET http://localhost:8080/api/leads/1
