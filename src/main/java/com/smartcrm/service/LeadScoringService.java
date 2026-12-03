@@ -47,14 +47,26 @@ public class LeadScoringService {
         if (hasRecentActivity(lead.getLastActivityAt())) {
             score += 10;
         }
+
+        // Limit the maximum score to 100
+        score = Math.min(score, 100);
+
+        // Assign lead temperature
+        lead.setLeadTemperature(classifyTemperature(score));
+
+        return score;
+    }
+
+    // Classify lead temperature based on score
+    String classifyTemperature(int score) {
+
         if (score >= 70) {
-    lead.setLeadTemperature("HOT");
-} else if (score >= 40) {
-    lead.setLeadTemperature("WARM");
-} else {
-    lead.setLeadTemperature("COLD");
-}
-        return Math.min(score, 100);
+            return "HOT";
+        } else if (score >= 40) {
+            return "WARM";
+        } else {
+            return "COLD";
+        }
     }
 
     private boolean isBusinessEmail(String email) {
