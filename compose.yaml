@@ -1,0 +1,56 @@
+services:
+  keys:
+    image: alpine:3.21
+    volumes: [keys:/keys]
+    command:
+      - sh
+      - -ec
+      - |
+        for f in db admin jwt; do
+          test -s /keys/$$f || head -c 36 /dev/urandom | base64 > /keys/$$f
+        done
+        chown 10001 /keys/admin /keys/jwt
+        chmod 400 /keys/admin /keys/jwt
+        chmod 444 /keys/db
+  db:
+    image: postgres:16-alpine
+    depends_on:
+      keys: {condition: service_completed_successfully}
+    volumes: [pg:/var/lib/postgresql/data, keys:/run/keys:ro]
+    environment:
+      POSTGRES_PASSWORD_FILE: /run/keys/db
+      POSTGRES_USER: crm
+      POSTGRES_DB: smart
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U crm -d smart"]
+      interval: 5s
+      retries: 12
+  backend:
+    build: .
+    depends_on:
+      db: {condition: service_healthy}
+    volumes: [keys:/run/keys:ro]
+    environment:
+      DB_URL: jdbc:postgresql://db/smart
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-admin@smartcrm.test}
+      SPRING_PROFILES_ACTIVE: ${SPRING_PROFILES_ACTIVE:-development}
+      DEMO: ${DEMO:-true}
+      SECURE_COOKIE: ${SECURE_COOKIE:-false}
+      MAIL_MODE: ${MAIL_MODE:-local}
+      SMTP_USER: ${SMTP_USER:-}
+      SMTP_PASSWORD: ${SMTP_PASSWORD:-}
+      SMTP_HOST: ${SMTP_HOST:-localhost}
+      SMTP_PORT: ${SMTP_PORT:-587}
+      SMTP_FROM: ${SMTP_FROM:-}
+  web:
+    build: ./web
+    depends_on: [backend]
+    ports: ["127.0.0.1:3000:80"]
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1/api/health"]
+      interval: 10s
+      retries: 12
+volumes:
+  keys:
+  pg:

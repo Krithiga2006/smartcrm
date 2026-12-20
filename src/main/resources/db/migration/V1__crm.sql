@@ -1,0 +1,11 @@
+create table users(id serial primary key,name text not null,email text unique not null,password text not null,role text check(role in ('Admin','Manager','Sales')),active boolean default true);
+create table sessions(token text primary key, account int references users,expires timestamptz);
+create table items(id bigserial primary key,version bigint not null default 0,kind text not null,name text not null,owner int not null references users,parent bigint references items on delete set null,company bigint references items on delete set null,campaign bigint references items on delete set null,status text,email text,due date,created date not null,updated timestamptz,score int,temperature text,data jsonb not null);
+create unique index email_unique on items(kind,lower(email)) where kind in ('leads','contacts');
+create index listing on items(kind,owner,created);
+create index related on items(parent);
+create index deadlines on items(due);
+create index search on items(lower(name) text_pattern_ops);
+create table events(id bigserial primary key,item bigint,actor int references users,action text,details jsonb,created timestamptz default now());
+create index timeline on events(item,id);
+create table executions(item bigint,rule text,stamp text,created timestamptz default now(),primary key(item,rule,stamp));

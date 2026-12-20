@@ -1,0 +1,33 @@
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Dependencies and build outputs
+node_modules/
+dist/
+target/
+
+# Testing outputs
+test-results/
+playwright-report/
+
+# IDE configuration
+.vscode/
+.idea/
+*.iml
+
+# Private keys and certificates
+*.pem
+*.key
+*.p12
+*.jks
+*.pfx
+
+# Backup and log files
+*.backup
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
